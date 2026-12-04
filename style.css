@@ -1,0 +1,338 @@
+/* قلم فارسی از Google Fonts فونت وزیر */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap");
+
+/* رنگ‌ های پروژه در یک جا */
+:root {
+  /* پالت روز */
+  --bg: #eff7ff;
+  --card: #ffffff;
+  --primary: #2699e8;
+  --accent: #20bfa9;
+  --text: #142d4e;
+  --muted: #71849b;
+  --border: #dceaf5;
+
+  /* پالت شب */
+  --night-bg: #080f1d;
+  --night-card: #131f33;
+  --night-primary: #38bdf8;
+  --night-accent: #2dd4bf;
+  --night-text: #f1f5f9;
+  --night-muted: #94a3b8;
+  --night-border: #263750;
+}
+
+/* محاسبه‌ border و margin جزو اندازه‌ی عنصر، تا چیزی از کادرش بیرون نزنه */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* عنصرهای مخفی حتی اگر display:flex یا grid داشته باشند دیگر دیده نشوند */
+[hidden] {
+  display: none !important;
+}
+
+/* ظاهر کلی صفحه */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* محدود کردن عرض محتوا و قرار دادن آن در وسط */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* عنوان صفحه */
+h1 {
+  text-align: center;
+}
+
+/* استفاده‌ی فرم‌ها از قلم صفحه */
+input,
+button {
+  font: inherit;
+}
+
+/* ظاهر مشترک دکمه‌ها */
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+/* دکمه‌ی غیرفعال هنگام انتظار برای پاسخ */
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* چیدمان برچسب، کادر متن و دکمه در یک ردیف */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* کادر متن فضای باقی‌مانده را پر کند */
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+
+/* کادر دور فیلد هنگام تایپ */
+.search-form input:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+/* دکمه‌های پنج شهر آخر */
+.recent-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* محل نمایش پیام‌ها */
+.message {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+/* فهرست نتایج جستجو */
+.city-list {
+  padding: 0;
+  list-style: none;
+}
+
+/* فاصله‌ی بین نتایج */
+.city-list li {
+  margin-bottom: 8px;
+}
+
+/* هر نتیجه یک دکمه‌ی تمام‌عرض است */
+.city-list button {
+  width: 100%;
+  text-align: right;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+/* بولد شدن نتیجه‌ی زیر cursor */
+.city-list button:hover {
+  border-color: var(--primary);
+}
+
+/* کارت بزرگ: دما و وضعیت هوا کنار هم */
+.current-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  margin: 16px 0;
+  padding: 24px 32px;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* حالت روز: آبی به فیروزه‌ای */
+.current-card.day {
+  color: white;
+  background:
+    radial-gradient(ellipse at 10% 60%, rgba(255, 255, 255, 0.25), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--accent));
+  text-shadow: 0 1px 3px rgba(20, 45, 78, 0.35);
+}
+
+/* حالت شب: پالت تاریک */
+.current-card.night {
+  color: var(--night-text);
+  border: 1px solid var(--night-border);
+  background:
+    radial-gradient(ellipse at 10% 60%, rgba(56, 189, 248, 0.18), transparent 55%),
+    linear-gradient(135deg, var(--night-bg), var(--night-card) 60%, var(--night-border));
+}
+
+/* اطلاعات فرعی کارت شب کم‌رنگ‌تر باشد */
+.current-card.night .current-details,
+.current-card.night #data-info {
+  color: var(--night-muted);
+}
+
+/* سطر بالا و پایین کل عرض کارت را بگیرند */
+.current-header,
+.current-details {
+  grid-column: 1 / -1;
+}
+
+/* حذف فاصله‌ی اضافه‌ی متن‌های کارت */
+.current-card h2,
+.current-card p {
+  margin: 0;
+}
+
+/* دمای فعلی با اندازه‌ بزرگ */
+.current-temp {
+  align-self: center;
+  font-size: 5rem;
+  font-weight: 700;
+}
+
+/* نماد و توضیح زیر هم و در وسط */
+.current-condition {
+  align-self: center;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* نماد بزرگ وضعیت هوا */
+.current-icon {
+  font-size: 5rem;
+  line-height: 1.3;
+}
+
+/* اطلاعات تکمیلی کنار هم */
+.current-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+/* قاب گرد شامل هفت روز در یک ردیف */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 16px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+/* ستون هر روز */
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 2px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* برجسته کردن ستون امروز */
+.forecast-card:first-child {
+  box-shadow: 0 0 20px rgba(20, 45, 78, 0.12);
+}
+
+/* کادر دور کارت روزی که cursor روی آن است */
+.forecast-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* حفظ سایه‌ی کارت امروز هنگام hover */
+.forecast-card:first-child:hover {
+  box-shadow: 0 0 0 1px var(--primary), 0 0 20px rgba(20, 45, 78, 0.12);
+}
+
+/* نام روز */
+.forecast-day {
+  font-size: 0.9rem;
+}
+
+/* پررنگ بودن کلمه‌ی امروز */
+.forecast-card:first-child .forecast-day {
+  font-weight: 700;
+}
+
+/* دایره‌ی رنگی پشت نماد؛ رنگ از وضعیت هوا می‌آید */
+/* نماد وضعیت هوا در کارت‌های هر روز */
+.forecast-icon {
+  font-size: 2.4rem;
+  line-height: 1.4;
+}
+
+/* رنگ هر وضعیت هوا */
+.tone-sunny { --tone: #fbbf24; }
+.tone-cloudy { --tone: #94a3b8; }
+.tone-rain { --tone: #38bdf8; }
+.tone-snow { --tone: #a5b4fc; }
+.tone-storm { --tone: #8b5cf6; }
+
+/* احتمال بارش با رنگ اصلی */
+.forecast-rain {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* بیشینه دما درشت‌ تر */
+.forecast-max {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* کمینه دما، کم‌رنگ‌تر */
+.forecast-min {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* صفحه‌های باریک‌تر از 600 پیکسل */
+@media (max-width: 599.98px) {
+  /* کارت‌های پیش‌بینی زیر هم قرار بگیرند */
+  .forecast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* مشخص کردن مرز هر کارت وقتی زیر هم هستند */
+  .forecast-card {
+    border-color: var(--border);
+  }
+
+  /* اجزای فرم در صورت کمبود جا به خط بعد بروند */
+  .search-form {
+    flex-wrap: wrap;
+  }
+
+  /* برچسب فرم یک خط کامل بگیرد */
+  .search-form label {
+    width: 100%;
+  }
+
+  /* کوچک کردن کارت اصلی در موبایل */
+  .current-card {
+    padding: 16px;
+  }
+
+  /* اندازه‌ کوچک‌تر دما و نماد در موبایل */
+  .current-temp,
+  .current-icon {
+    font-size: 3rem;
+  }
+}
